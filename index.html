@@ -104,7 +104,7 @@
         location: "Bengaluru, India",
         email: "srvishruth@gmail.com",
         phone: "+91-9663742432",
-        linkedinUrl: "https://www.linkedin.com/search/results/all/?keywords=Vishruth%20SR",
+        linkedinUrl: "https://www.linkedin.com/in/vishruth-s-r-57b763222/",
         summary:
           "Automation Test Engineer with experience in automating web applications using Selenium WebDriver, Playwright and executing performance testing suites. Proficient in Java, Python, TestNG, Cucumber BDD, Apache JMeter, Maven, and Git, with proven expertise in designing data-driven and POM frameworks. Skilled in evaluating system performance metrics, conducting load and endurance tests, writing robust XPath locators, and performing root-cause analysis. Strong understanding of Agile (Scrum) and Waterfall methodologies, with hands-on experience in defect tracking using JIRA across the complete STLC. Experienced in configuring and integrating automated performance and regression suites with CI/CD pipelines using Jenkins."
       },
@@ -433,6 +433,27 @@
     }
 
     /**
+     * Adapts external LinkedIn anchor attributes for desktop vs. mobile devices:
+     * - Mobile/touch browsers use canonical https:// URLs so Universal Links / Android
+     *   App Links open the LinkedIn app if installed or fall back cleanly to the web profile.
+     * - Desktop browsers open in a new tab with rel="noopener noreferrer".
+     */
+    function isMobileDevice() {
+      return (
+        window.matchMedia("(max-width: 768px)").matches ||
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "")
+      );
+    }
+
+    function getLinkedInLinkAttrs(url) {
+      const safeUrl = escapeHtml(url || PORTFOLIO_DATA.profile.linkedinUrl);
+      if (isMobileDevice()) {
+        return `href="${safeUrl}" rel="noopener noreferrer"`;
+      }
+      return `href="${safeUrl}" target="_blank" rel="noopener noreferrer"`;
+    }
+
+    /**
      * =========================================================================
      * 4. MODULAR DOM COMPONENT BUILDERS (JavaScript-First UI Generation)
      * =========================================================================
@@ -581,7 +602,7 @@
                 <span>${escapeHtml(profile.phone)}</span>
               </a>
 
-              <a href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer"
+              <a ${getLinkedInLinkAttrs(profile.linkedinUrl)}
                  class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 font-semibold text-sm transition-all">
                 <i class="fa-brands fa-linkedin text-base"></i>
                 <span>LinkedIn</span>
@@ -1126,7 +1147,7 @@
                         <p class="text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(profile.location)}</p>
                       </div>
                     </div>
-                    <a href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer"
+                    <a ${getLinkedInLinkAttrs(profile.linkedinUrl)}
                        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-300 hover:bg-blue-500/25 transition-colors">
                       LinkedIn <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
                     </a>
