@@ -1,7 +1,7 @@
 /**
  * Vishruth SR — Quality Assurance & Automation Test Engineer Portfolio
  * JavaScript-driven rendering, state management, interactive filters,
- * accordion controls, case-study modal, and theme persistence.
+ * accordion controls, case-study modal, resume view/download, and theme persistence.
  */
 
 const PORTFOLIO_DATA = {
@@ -14,6 +14,8 @@ const PORTFOLIO_DATA = {
     email: 'srvishruth@gmail.com',
     phone: '+91-9663742432',
     linkedinUrl: 'https://www.linkedin.com/in/vishruth-s-r-57b763222/',
+    resumePdf: 'Vishruth_SR_Resume.pdf',
+    resumeDownloadName: 'Vishruth_SR_Resume.pdf',
     availabilityBadge: 'Open to QA Automation & SDET Roles',
     summary:
       'Automation Test Engineer with experience in automating web applications using Selenium WebDriver, Playwright and executing performance testing suites. Proficient in Java, Python, TestNG, Cucumber BDD, Apache JMeter, Maven, and Git, with proven expertise in designing data-driven and POM frameworks. Skilled in evaluating system performance metrics, conducting load and endurance tests, writing robust XPath locators, and performing root-cause analysis. Strong understanding of Agile (Scrum) and Waterfall methodologies, with hands-on experience in defect tracking using JIRA across the complete STLC. Experienced in configuring and integrating automated performance and regression suites with CI/CD pipelines using Jenkins.',
@@ -317,10 +319,6 @@ function isMobileDevice() {
   return mobileRegex.test(ua) || (coarsePointer && window.innerWidth < 1024);
 }
 
-/**
- * Desktop opens in a new tab; mobile uses the canonical HTTPS LinkedIn URL
- * directly so iOS Universal Links / Android App Links handle app/browser launch cleanly.
- */
 function getLinkedInLinkAttrs(url) {
   const safeUrl = escapeHtml(url);
   if (isMobileDevice()) {
@@ -413,11 +411,13 @@ function renderNavbar() {
           </button>
 
           <a
-            href="#contact"
+            href="${escapeHtml(profile.resumePdf)}"
+            download="${escapeHtml(profile.resumeDownloadName)}"
+            data-action="resume-download-toast"
             class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 transition shadow-sm"
           >
-            <i class="fa-regular fa-paper-plane"></i>
-            <span>Get in Touch</span>
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span>Resume PDF</span>
           </a>
 
           <button
@@ -498,24 +498,28 @@ function renderHero() {
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
-            href="#experience"
+            href="${escapeHtml(profile.resumePdf)}"
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition shadow-glow-emerald"
           >
-            <i class="fa-solid fa-briefcase"></i>
-            <span>View Experience</span>
+            <i class="fa-regular fa-file-pdf"></i>
+            <span>View Resume</span>
           </a>
 
           <a
-            href="#projects"
-            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-zinc-200 hover:border-cyan-500/60 transition"
+            href="${escapeHtml(profile.resumePdf)}"
+            download="${escapeHtml(profile.resumeDownloadName)}"
+            data-action="resume-download-toast"
+            class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-5 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition"
           >
-            <i class="fa-solid fa-folder-open text-cyan-500"></i>
-            <span>Explore Projects</span>
+            <i class="fa-solid fa-download"></i>
+            <span>Download Resume</span>
           </a>
 
           <a
             ${getLinkedInLinkAttrs(profile.linkedinUrl)}
-            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-sm font-semibold text-slate-800 dark:text-zinc-200 hover:border-emerald-500/60 transition"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-sm font-semibold text-slate-800 dark:text-zinc-200 hover:border-cyan-500/60 transition"
           >
             <i class="fa-brands fa-linkedin text-[#0A66C2] dark:text-sky-400"></i>
             <span>LinkedIn</span>
@@ -907,12 +911,35 @@ function renderContact() {
     <section id="contact" class="py-16 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-6 sm:p-10">
-          <div class="max-w-2xl">
-            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Contact</span>
-            <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">Let’s Connect on QA &amp; Automation</h2>
-            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-              Available for Quality Assurance Engineer, SDET, and Test Automation opportunities in Bengaluru or remote/hybrid setups.
-            </p>
+          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div class="max-w-2xl">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Contact &amp; Resume</span>
+              <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">Let’s Connect on QA &amp; Automation</h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+                Available for Quality Assurance Engineer, SDET, and Test Automation opportunities in Bengaluru or remote/hybrid setups.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="${escapeHtml(profile.resumePdf)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-slate-800 dark:text-zinc-200 hover:border-emerald-500/60 transition"
+              >
+                <i class="fa-regular fa-eye text-emerald-500"></i>
+                <span>View PDF</span>
+              </a>
+              <a
+                href="${escapeHtml(profile.resumePdf)}"
+                download="${escapeHtml(profile.resumeDownloadName)}"
+                data-action="resume-download-toast"
+                class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 transition"
+              >
+                <i class="fa-solid fa-download"></i>
+                <span>Download PDF</span>
+              </a>
+            </div>
           </div>
 
           <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -1145,6 +1172,11 @@ function attachGlobalListeners() {
 
     if (action === 'copy-phone') {
       copyToClipboard(PORTFOLIO_DATA.profile.phone, 'Phone number');
+      return;
+    }
+
+    if (action === 'resume-download-toast') {
+      showToast('Downloading Vishruth_SR_Resume.pdf');
       return;
     }
 
