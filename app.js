@@ -169,7 +169,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'hrms-2-karnataka',
       title: 'HRMS-2 for Karnataka State',
-      organization: 'Kellton Tech',
+      organization: 'Kellton',
       domain: 'GovTech / Enterprise HRMS',
       summary:
         'End-to-end functional, regression, and performance validation of Karnataka State’s HRMS-2 platform across go-live, Change Requests (CRs), and New Requirements (NRs).',
