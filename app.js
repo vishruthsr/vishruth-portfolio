@@ -14,6 +14,7 @@ const PORTFOLIO_DATA = {
     email: 'srvishruth@gmail.com',
     phone: '+91-9663742432',
     linkedinUrl: 'https://www.linkedin.com/in/vishruth-s-r-57b763222/',
+    githubUrl: 'https://github.com/vishruthsr',
     resumePdf: 'Vishruth_SR_Resume.pdf',
     resumeDownloadName: 'Vishruth_SR_Resume.pdf',
     availabilityBadge: 'Open to QA Automation & SDET Roles',
@@ -319,7 +320,7 @@ function isMobileDevice() {
   return mobileRegex.test(ua) || (coarsePointer && window.innerWidth < 1024);
 }
 
-function getLinkedInLinkAttrs(url) {
+function getExternalLinkAttrs(url) {
   const safeUrl = escapeHtml(url);
   if (isMobileDevice()) {
     return `href="${safeUrl}"`;
@@ -518,11 +519,19 @@ function renderHero() {
           </a>
 
           <a
-            ${getLinkedInLinkAttrs(profile.linkedinUrl)}
+            ${getExternalLinkAttrs(profile.linkedinUrl)}
             class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-sm font-semibold text-slate-800 dark:text-zinc-200 hover:border-cyan-500/60 transition"
           >
             <i class="fa-brands fa-linkedin text-[#0A66C2] dark:text-sky-400"></i>
             <span>LinkedIn</span>
+          </a>
+
+          <a
+            ${getExternalLinkAttrs(profile.githubUrl)}
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-sm font-semibold text-slate-800 dark:text-zinc-200 hover:border-cyan-500/60 transition"
+          >
+            <i class="fa-brands fa-github text-slate-900 dark:text-white"></i>
+            <span>GitHub</span>
           </a>
 
           <button
@@ -942,7 +951,7 @@ function renderContact() {
             </div>
           </div>
 
-          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div class="flex items-center justify-between rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-4">
               <div class="min-w-0">
                 <span class="block font-mono text-[11px] text-slate-500 dark:text-zinc-400">Email</span>
@@ -978,7 +987,7 @@ function renderContact() {
             </div>
 
             <a
-              ${getLinkedInLinkAttrs(profile.linkedinUrl)}
+              ${getExternalLinkAttrs(profile.linkedinUrl)}
               class="flex items-center justify-between rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-4 hover:border-emerald-500/50 transition"
             >
               <div>
@@ -987,6 +996,19 @@ function renderContact() {
               </div>
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0A66C2]/15 text-[#0A66C2] dark:text-sky-400">
                 <i class="fa-brands fa-linkedin-in text-sm"></i>
+              </span>
+            </a>
+
+            <a
+              ${getExternalLinkAttrs(profile.githubUrl)}
+              class="flex items-center justify-between rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-4 hover:border-emerald-500/50 transition"
+            >
+              <div>
+                <span class="block font-mono text-[11px] text-slate-500 dark:text-zinc-400">GitHub</span>
+                <span class="mt-0.5 block text-sm font-semibold text-slate-900 dark:text-white">vishruthsr</span>
+              </div>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white">
+                <i class="fa-brands fa-github text-sm"></i>
               </span>
             </a>
           </div>
